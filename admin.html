@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - المهندسة فى العلوم المتكاملة والفيزياء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #10B981;
+            --dark-green: #059669;
+            --light-green: #34D399;
+            --black: #111827;
+            --dark-gray: #1F2937;
+            --light-gray: #374151;
+            --white: #F9FAFB;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+            --purple: #8B5CF6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            max-width: 500px;
+            margin: 100px auto;
+        }
+        
+        .login-header {
+            background-color: var(--dark-gray);
+            padding: 30px;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            border-bottom: none;
+        }
+        
+        .admin-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+        
+        .login-subtitle {
+            color: var(--light-green);
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .login-form {
+            background-color: var(--dark-gray);
+            padding: 40px;
+            border-radius: 0 0 12px 12px;
+            border: 1px solid var(--light-gray);
+            border-top: 2px solid var(--primary-green);
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+        
+        .header {
+            background-color: var(--dark-gray);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+        }
+        
+        .title {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .subtitle {
+            color: var(--light-green);
+            font-size: 1rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background-color: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 25px;
+        }
+        
+        .sidebar {
+            background-color: var(--dark-gray);
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .menu-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .menu-item.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+        
+        .menu-icon {
+            font-size: 1.2rem;
+        }
+        
+        .content-area {
+            background-color: var(--dark-gray);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--light-gray);
+            min-height: 600px;
+        }
+        
+        .content-title {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light-green);
+            font-weight: 600;
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #DC2626;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--black);
+        }
+        
+        .btn-warning:hover {
+            background-color: #D97706;
+        }
+        
+        .btn-info {
+            background-color: var(--info);
+        }
+        
+        .btn-info:hover {
+            background-color: #2563EB;
+        }
+        
+        .btn-purple {
+            background-color: var(--purple);
+        }
+        
+        .btn-purple:hover {
+            background-color: #7C3AED;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            color: var(--white);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #9CA3AF;
+            font-size: 0.95rem;
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .data-table th {
+            background-color: var(--light-gray);
+            padding: 15px;
+            text-align: right;
+            color: var(--primary-green);
+            border-bottom: 2px solid var(--primary-green);
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            text-align: right;
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        
+        .status-active {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+        
+        .status-inactive {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .status-used {
+            color: var(--warning);
+        }
+        
+        .status-unused {
+            color: var(--primary-green);
+        }
+        
+        /* Code Cards */
+        .codes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .code-card {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid var(--primary-green);
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .code-value {
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--white);
+            background-color: var(--dark-gray);
+            padding: 8px 15px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+        
+        .code-info {
+            margin-top: 15px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-label {
+            color: #9CA3AF;
+        }
+        
+        .info-value {
+            color: var(--white);
+            font-weight: 500;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--dark-gray);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-modal:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+        
+        /* Student Details Modal */
+        .student-details {
+            margin-top: 20px;
+        }
+        
+        .detail-section {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            color: var(--primary-green);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            color: #9CA3AF;
+        }
+        
+        .tab.active {
+            color: var(--primary-green);
+            border-bottom: 3px solid var(--primary-green);
+        }
+        
+        .tab:hover:not(.active) {
+            color: var(--white);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-green);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Messages */
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message-success {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+        }
+        
+        .message-error {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .message-warning {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .badge-student {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--primary-green);
+        }
+        
+        .badge-parent {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+        }
+        
+        .badge-teacher {
+            background-color: rgba(139, 92, 246, 0.2);
+            color: var(--purple);
+        }
+        
+        .badge-admin {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .codes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .sidebar, .header, .btn {
+                display: none !important;
+            }
+            
+            .content-area {
+                border: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="login-screen" id="loginScreen">
+            <div class="login-header">
+                <div class="admin-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h1 class="login-title">لوحة إدارة النظام</h1>
+                <p class="login-subtitle">المهندسة فى العلوم المتكاملة والفيزياء</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">اسم المستخدم</label>
+                    <input name="username" type="text" class="form-input" id="adminUsername" placeholder="أدخل اسم المستخدم">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input name="password" type="password" class="form-input" id="adminPassword" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كود الإدارة</label>
+                    <input name="password" type="text" class="form-input" id="adminCode" placeholder="أدخل كود الإدارة الخاص بك">
+                </div>
+                
+                <button class="btn" id="adminLoginBtn" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                
+                <div class="message message-error" id="loginError"></div>
+            </div>
+        </div>
+        
+        <!-- Admin Dashboard -->
+        <div class="dashboard" id="adminDashboard">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-user-shield logo-icon"></i>
+                    <div>
+                        <h1 class="title">لوحة إدارة النظام</h1>
+                        <p class="subtitle" id="adminName">المهندسة فى العلوم المتكاملة والفيزياء</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <div class="user-avatar" id="adminAvatar">أ</div>
+                    <button class="logout-btn" id="adminLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt menu-icon"></i>
+                            <span>لوحة التحكم</span>
+                        </li>
+                        <li class="menu-item" data-section="users">
+                            <i class="fas fa-users menu-icon"></i>
+                            <span>إدارة المستخدمين</span>
+                        </li>
+                        <li class="menu-item" data-section="codes">
+                            <i class="fas fa-key menu-icon"></i>
+                            <span>إدارة الأكواد</span>
+                        </li>
+                        <li class="menu-item" data-section="generateCodes">
+                            <i class="fas fa-plus-circle menu-icon"></i>
+                            <span>إنشاء أكواد جديدة</span>
+                        </li>
+                        <li class="menu-item" data-section="studentParent">
+                            <i class="fas fa-user-friends menu-icon"></i>
+                            <span>ربط الطلاب بأولياء الأمور</span>
+                        </li>
+                        <li class="menu-item" data-section="tracking">
+                            <i class="fas fa-binoculars menu-icon"></i>
+                            <span>تتبع الأنشطة</span>
+                        </li>
+                        <li class="menu-item" data-section="reports">
+                            <i class="fas fa-chart-bar menu-icon"></i>
+                            <span>التقارير والإحصائيات</span>
+                        </li>
+                        <li class="menu-item" data-section="resetCodes">
+                            <i class="fas fa-redo menu-icon"></i>
+                            <span>إعادة تعيين الأكواد</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Dashboard Content -->
+                    <div id="dashboardContent">
+                        <h2 class="content-title">لوحة التحكم الرئيسية</h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-value" id="totalUsers">0</div>
+                                <div class="stat-label">إجمالي المستخدمين</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="stat-value" id="totalStudents">0</div>
+                                <div class="stat-label">الطلاب المسجلين</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div class="stat-value" id="totalParents">0</div>
+                                <div class="stat-label">أولياء الأمور</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="stat-value" id="totalTeachers">0</div>
+                                <div class="stat-label">المعلمين</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <div class="stat-value" id="activeCodes">0</div>
+                                <div class="stat-label">الأكواد النشطة</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="stat-value" id="totalExams">0</div>
+                                <div class="stat-label">الامتحانات المنشورة</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="stat-value" id="totalVideos">0</div>
+                                <div class="stat-label">الفيديوهات المضافة</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-value" id="avgGrade">0%</div>
+                                <div class="stat-label">متوسط الدرجات</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 40px;">
+                            <h3 style="color: var(--light-green); margin-bottom: 20px;">آخر المستخدمين المسجلين</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="recentUsersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>اسم المستخدم</th>
+                                            <th>نوع المستخدم</th>
+                                            <th>الكود</th>
+                                            <th>الحالة</th>
+                                            <th>تاريخ التسجيل</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentUsersBody">
+                                        <!-- Will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Users Management -->
+                    <div id="usersContent" style="display: none;">
+                        <h2 class="content-title">إدارة المستخدمين</h2>
+                        
+                        <div class="action-buttons" style="margin-bottom: 20px;">
+                            <button class="btn btn-info" id="refreshUsersBtn">
+                                <i class="fas fa-sync-alt"></i> تحديث القائمة
+                            </button>
+                            <button class="btn btn-danger" id="deleteInactiveBtn">
+                                <i class="fas fa-trash"></i> حذف المستخدمين غير النشطين
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم المستخدم</th>
+                                        <th>نوع المستخدم</th>
+                                        <th>الكود</th>
+                                        <th>كود ولي الأمر</th>
+                                        <th>الصف الدراسي</th>
+                                        <th>الحالة</th>
+                                        <th>تاريخ التسجيل</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Codes Management -->
+                    <div id="codesContent" style="display: none;">
+                        <h2 class="content-title">إدارة الأكواد</h2>
+                        
+                        <div class="tabs">
+                            <div class="tab active" data-tab="allCodes">جميع الأكواد</div>
+                            <div class="tab" data-tab="usedCodes">الأكواد المستخدمة</div>
+                            <div class="tab" data-tab="unusedCodes">الأكواد غير المستخدمة</div>
+                            <div class="tab" data-tab="studentCodes">أكواد الطلاب</div>
+                            <div class="tab" data-tab="parentCodes">أكواد أولياء الأمور</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="allCodesContent">
+                            <div class="codes-grid" id="allCodesGrid">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="usedCodesContent">
+                            <div class="codes-grid" id="usedCodesGrid">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="unusedCodesContent">
+                            <div class="codes-grid" id="unusedCodesGrid">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="studentCodesContent">
+                            <div class="codes-grid" id="studentCodesGrid">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="parentCodesContent">
+                            <div class="codes-grid" id="parentCodesGrid">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Generate Codes -->
+                    <div id="generateCodesContent" style="display: none;">
+                        <h2 class="content-title">إنشاء أكواد جديدة</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">نوع المستخدم</label>
+                            <select class="form-select" id="codeType">
+                                <option value="student">طالب</option>
+                                <option value="parent">ولي أمر</option>
+                                <option value="teacher">معلم</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="gradeGroup">
+                            <label class="form-label">الصف الدراسي</label>
+                            <select class="form-select" id="codeGrade">
+                                <option value="">اختر الصف الدراسي</option>
+                                <option value="first_secondary">الصف الأول الثانوي</option>
+                                <option value="second_secondary">الصف الثاني الثانوي</option>
+                                <option value="third_secondary">الصف الثالث الثانوي</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">عدد الأكواد المطلوبة</label>
+                            <input type="number" class="form-input" id="codeCount" min="1" max="100" value="1">
+                        </div>
+                        
+                        <div class="form-group" id="autoParentGroup">
+                            <label class="form-label">
+                                <input type="checkbox" id="autoGenerateParent" checked>
+                                إنشاء أكواد أولياء أمور تلقائياً للطلاب
+                            </label>
+                            <p style="color: #9CA3AF; font-size: 0.9rem; margin-top: 5px;">
+                                سيتم إنشاء كود ولي أمر لكل كود طالب تلقائياً وربطهما معاً
+                            </p>
+                        </div>
+                        
+                        <button class="btn" id="generateCodesBtn">
+                            <i class="fas fa-key"></i> إنشاء الأكواد
+                        </button>
+                        
+                        <div class="message message-success" id="generateSuccess"></div>
+                        <div class="message message-error" id="generateError"></div>
+                        
+                        <div id="generatedCodesContainer" style="display: none; margin-top: 30px;">
+                            <h3 style="color: var(--light-green); margin-bottom: 15px;">الأكواد المولدة</h3>
+                            <div id="generatedCodesList"></div>
+                            <button class="btn btn-info" id="printCodesBtn" style="margin-top: 20px;">
+                                <i class="fas fa-print"></i> طباعة الأكواد
+                            </button>
+                            <button class="btn btn-purple" id="copyCodesBtn" style="margin-top: 20px; margin-right: 10px;">
+                                <i class="fas fa-copy"></i> نسخ الأكواد
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Student-Parent Link -->
+                    <div id="studentParentContent" style="display: none;">
+                        <h2 class="content-title">ربط الطلاب بأولياء الأمور</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">كود الطالب</label>
+                                <input type="text" class="form-input" id="linkStudentCode" placeholder="أدخل كود الطالب">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">كود ولي الأمر</label>
+                                <input type="text" class="form-input" id="linkParentCode" placeholder="أدخل كود ولي الأمر">
+                            </div>
+                        </div>
+                        
+                        <button class="btn" id="linkCodesBtn">
+                            <i class="fas fa-link"></i> ربط الكودين
+                        </button>
+                        
+                        <button class="btn btn-info" id="autoLinkBtn" style="margin-right: 10px;">
+                            <i class="fas fa-magic"></i> ربط تلقائي للكل
+                        </button>
+                        
+                        <div class="message message-success" id="linkSuccess"></div>
+                        <div class="message message-error" id="linkError"></div>
+                        
+                        <div style="margin-top: 40px;">
+                            <h3 style="color: var(--light-green); margin-bottom: 20px;">الطلاب غير المرتبطين بأولياء أمور</h3>
+                            <div class="table-container">
+                                <table class="data-table" id="unlinkedStudentsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>اسم الطالب</th>
+                                            <th>كود الطالب</th>
+                                            <th>الصف الدراسي</th>
+                                            <th>تاريخ التسجيل</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="unlinkedStudentsBody">
+                                        <!-- Will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Activity Tracking -->
+                    <div id="trackingContent" style="display: none;">
+                        <h2 class="content-title">تتبع أنشطة المستخدمين</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">كود المستخدم</label>
+                                <input type="text" class="form-input" id="trackUserCode" placeholder="أدخل كود المستخدم للبحث">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">نوع النشاط</label>
+                                <select class="form-select" id="trackActivityType">
+                                    <option value="all">جميع الأنشطة</option>
+                                    <option value="login">تسجيلات الدخول</option>
+                                    <option value="exam">الامتحانات</option>
+                                    <option value="video">مشاهدة الفيديوهات</option>
+                                    <option value="attendance">الحضور والغياب</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button class="btn" id="trackUserBtn">
+                            <i class="fas fa-search"></i> بحث
+                        </button>
+                        
+                        <div id="trackingResults" style="margin-top: 30px; display: none;">
+                            <div class="student-details">
+                                <div class="detail-section">
+                                    <h4 class="section-title">معلومات المستخدم</h4>
+                                    <div id="trackedUserInfo"></div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h4 class="section-title">الدرجات والامتحانات</h4>
+                                    <div id="trackedUserGrades"></div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h4 class="section-title">الفيديوهات المشاهدة</h4>
+                                    <div id="trackedUserVideos"></div>
+                                </div>
+                                
+                                <div class="detail-section">
+                                    <h4 class="section-title">سجل الحضور والغياب</h4>
+                                    <div id="trackedUserAttendance"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reports -->
+                    <div id="reportsContent" style="display: none;">
+                        <h2 class="content-title">التقارير والإحصائيات</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">من تاريخ</label>
+                                <input type="date" class="form-input" id="reportFromDate">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">إلى تاريخ</label>
+                                <input type="date" class="form-input" id="reportToDate">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">نوع التقرير</label>
+                            <select class="form-select" id="reportType">
+                                <option value="usage">تقرير استخدام النظام</option>
+                                <option value="grades">تقرير الدرجات</option>
+                                <option value="attendance">تقرير الحضور والغياب</option>
+                                <option value="activity">تقرير الأنشطة</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn" id="generateReportBtn">
+                            <i class="fas fa-file-pdf"></i> إنشاء التقرير
+                        </button>
+                        
+                        <div id="reportResults" style="margin-top: 30px;"></div>
+                    </div>
+                    
+                    <!-- Reset Codes -->
+                    <div id="resetCodesContent" style="display: none;">
+                        <h2 class="content-title">إعادة تعيين الأكواد</h2>
+                        
+                        <div class="message message-warning" id="resetWarning" style="display: none;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>تحذير:</strong> إعادة تعيين الكود ستؤدي إلى فصل المستخدم عن حسابه وسيحتاج إلى إعادة التسجيل
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الكود المراد إعادة تعيينه</label>
+                            <input type="text" class="form-input" id="resetCodeInput" placeholder="أدخل الكود">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">أو اختيار من القائمة</label>
+                            <select class="form-select" id="resetCodeSelect">
+                                <option value="">اختر كوداً من القائمة</option>
+                                <!-- Will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-danger" id="resetSingleCodeBtn">
+                            <i class="fas fa-redo"></i> إعادة تعيين الكود المحدد
+                        </button>
+                        
+                        <button class="btn btn-warning" id="resetAllUnusedBtn" style="margin-right: 10px;">
+                            <i class="fas fa-sync-alt"></i> إعادة تعيين جميع الأكواد غير المستخدمة
+                        </button>
+                        
+                        <div class="message message-success" id="resetSuccess"></div>
+                        <div class="message message-error" id="resetError"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Student Details Modal -->
+        <div class="modal" id="studentDetailsModal">
+            <div class="modal-content">
+                <button class="close-modal" id="closeStudentModal">&times;</button>
+                <h2 style="color: var(--primary-green); margin-bottom: 25px;" id="studentModalTitle">تفاصيل الطالب</h2>
+                <div id="studentDetailsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, get, child, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_G83tgAJDaFtT6gaV9CHz2SliQloEIj0",
+            authDomain: "el-mohandsa.firebaseapp.com",
+            databaseURL: "https://el-mohandsa-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "el-mohandsa",
+            storageBucket: "el-mohandsa.firebasestorage.app",
+            messagingSenderId: "858599471649",
+            appId: "1:858599471649:web:036e25d59bacae9ddd0160",
+            measurementId: "G-0Y72Q0GWVM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Application state
+        let currentAdmin = null;
+        let allUsers = {};
+        let allCodes = {};
+        let generatedCodesCache = [];
+
+        // DOM Elements
+        const loginScreen = document.getElementById('loginScreen');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        const loginError = document.getElementById('loginError');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const contentSections = {
+            dashboard: document.getElementById('dashboardContent'),
+            users: document.getElementById('usersContent'),
+            codes: document.getElementById('codesContent'),
+            generateCodes: document.getElementById('generateCodesContent'),
+            studentParent: document.getElementById('studentParentContent'),
+            tracking: document.getElementById('trackingContent'),
+            reports: document.getElementById('reportsContent'),
+            resetCodes: document.getElementById('resetCodesContent')
+        };
+
+        // Check if admin is already logged in
+        function checkAdminAuth() {
+            const savedAdmin = localStorage.getItem('el_mohandsa_admin');
+            if (savedAdmin) {
+                currentAdmin = JSON.parse(savedAdmin);
+                loginScreen.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                loadAdminData();
+                loadDashboardData();
+            }
+        }
+
+        // Admin Login
+        adminLoginBtn.addEventListener('click', async () => {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            const code = document.getElementById('adminCode').value.trim();
+            
+            if (!username || !password || !code) {
+                showMessage(loginError, 'يرجى ملء جميع الحقول', 'error');
+                return;
+            }
+            
+            // For security, in production use Firebase Auth
+            if (password !== 'admin123') {
+                showMessage(loginError, 'كلمة المرور غير صحيحة', 'error');
+                return;
+            }
+            
+            try {
+                const dbRef = ref(database);
+                const snapshot = await get(child(dbRef, `codes/${code}`));
+                
+                if (snapshot.exists()) {
+                    const codeData = snapshot.val();
+                    
+                    if (codeData.role !== 'admin') {
+                        showMessage(loginError, 'هذا الكود ليس كود إدارة', 'error');
+                        return;
+                    }
+                    
+                    if (codeData.used) {
+                        showMessage(loginError, 'كود الإدارة مستخدم بالفعل', 'error');
+                        return;
+                    }
+                    
+                    // Create admin user
+                    currentAdmin = {
+                        id: code,
+                        name: username,
+                        role: 'admin',
+                        isActive: true,
+                        loginTime: Date.now()
+                    };
+                    
+                    // Save admin to database
+                    await set(ref(database, `users/${code}`), currentAdmin);
+                    
+                    // Mark code as used
+                    await update(ref(database, `codes/${code}`), { 
+                        used: true,
+                        userId: code,
+                        usedAt: Date.now()
+                    });
+                    
+                    // Save to localStorage
+                    localStorage.setItem('el_mohandsa_admin', JSON.stringify(currentAdmin));
+                    
+                    // Show dashboard
+                    loginScreen.style.display = 'none';
+                    adminDashboard.style.display = 'block';
+                    loadAdminData();
+                    loadDashboardData();
+                    
+                } else {
+                    showMessage(loginError, 'كود الإدارة غير صحيح', 'error');
+                }
+            } catch (error) {
+                console.error('Admin login error:', error);
+                showMessage(loginError, 'حدث خطأ في تسجيل الدخول', 'error');
+            }
+        });
+
+        // Load admin data
+        function loadAdminData() {
+            document.getElementById('adminName').textContent = currentAdmin.name;
+            document.getElementById('adminAvatar').textContent = currentAdmin.name.charAt(0);
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                const dbRef = ref(database);
+                
+                // Load users
+                const usersSnapshot = await get(child(dbRef, 'users'));
+                if (usersSnapshot.exists()) {
+                    allUsers = usersSnapshot.val();
+                    updateUsersCount();
+                    updateRecentUsers();
+                }
+                
+                // Load codes
+                const codesSnapshot = await get(child(dbRef, 'codes'));
+                if (codesSnapshot.exists()) {
+                    allCodes = codesSnapshot.val();
+                    updateCodesCount();
+                }
+                
+                // Load exams count
+                const examsSnapshot = await get(child(dbRef, 'exams'));
+                const examsCount = examsSnapshot.exists() ? Object.keys(examsSnapshot.val()).length : 0;
+                document.getElementById('totalExams').textContent = examsCount;
+                
+                // Load videos count
+                const videosSnapshot = await get(child(dbRef, 'videos'));
+                const videosCount = videosSnapshot.exists() ? Object.keys(videosSnapshot.val()).length : 0;
+                document.getElementById('totalVideos').textContent = videosCount;
+                
+                // Calculate average grade
+                await calculateAverageGrade();
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        // Update users count
+        function updateUsersCount() {
+            let students = 0;
+            let parents = 0;
+            let teachers = 0;
+            let admins = 0;
+            
+            Object.values(allUsers).forEach(user => {
+                switch(user.role) {
+                    case 'student': students++; break;
+                    case 'parent': parents++; break;
+                    case 'teacher': teachers++; break;
+                    case 'admin': admins++; break;
+                }
+            });
+            
+            document.getElementById('totalUsers').textContent = Object.keys(allUsers).length;
+            document.getElementById('totalStudents').textContent = students;
+            document.getElementById('totalParents').textContent = parents;
+            document.getElementById('totalTeachers').textContent = teachers;
+        }
+
+        // Update codes count
+        function updateCodesCount() {
+            let activeCodes = 0;
+            Object.values(allCodes).forEach(code => {
+                if (!code.used) activeCodes++;
+            });
+            
+            document.getElementById('activeCodes').textContent = activeCodes;
+        }
+
+        // Calculate average grade
+        async function calculateAverageGrade() {
+            try {
+                const dbRef = ref(database);
+                const gradesSnapshot = await get(child(dbRef, 'grades'));
+                
+                if (!gradesSnapshot.exists()) {
+                    document.getElementById('avgGrade').textContent = '0%';
+                    return;
+                }
+                
+                const grades = gradesSnapshot.val();
+                let totalPercentage = 0;
+                let count = 0;
+                
+                Object.values(grades).forEach(studentGrades => {
+                    Object.values(studentGrades).forEach(exam => {
+                        totalPercentage += exam.percentage || 0;
+                        count++;
+                    });
+                });
+                
+                const average = count > 0 ? Math.round(totalPercentage / count) : 0;
+                document.getElementById('avgGrade').textContent = `${average}%`;
+                
+            } catch (error) {
+                console.error('Error calculating average grade:', error);
+            }
+        }
+
+        // Update recent users
+        function updateRecentUsers() {
+            const recentUsers = Object.entries(allUsers)
+                .sort(([,a], [,b]) => (b.createdAt || 0) - (a.createdAt || 0))
+                .slice(0, 10);
+            
+            const tbody = document.getElementById('recentUsersBody');
+            tbody.innerHTML = '';
+            
+            recentUsers.forEach(([userId, user]) => {
+                const row = document.createElement('tr');
+                
+                const roleBadge = getRoleBadge(user.role);
+                const statusClass = user.isActive ? 'status-active' : 'status-inactive';
+                const statusText = user.isActive ? 'نشط' : 'غير نشط';
+                const createdAt = user.createdAt ? new Date(user.createdAt).toLocaleDateString('ar-EG') : 'غير محدد';
+                
+                row.innerHTML = `
+                    <td>${user.name || 'غير محدد'}</td>
+                    <td>${roleBadge}</td>
+                    <td><code>${userId}</code></td>
+                    <td class="${statusClass}">${statusText}</td>
+                    <td>${createdAt}</td>
+                    <td>
+                        <button class="btn btn-small btn-info" onclick="viewUserDetails('${userId}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Get role badge HTML
+        function getRoleBadge(role) {
+            const badges = {
+                'student': '<span class="badge badge-student">طالب</span>',
+                'parent': '<span class="badge badge-parent">ولي أمر</span>',
+                'teacher': '<span class="badge badge-teacher">معلم</span>',
+                'admin': '<span class="badge badge-admin">مدير</span>'
+            };
+            return badges[role] || role;
+        }
+
+        // View user details
+        window.viewUserDetails = async function(userId) {
+            try {
+                const user = allUsers[userId];
+                if (!user) {
+                    alert('المستخدم غير موجود');
+                    return;
+                }
+                
+                document.getElementById('studentModalTitle').textContent = `تفاصيل ${user.name}`;
+                const content = document.getElementById('studentDetailsContent');
+                
+                let detailsHTML = `
+                    <div class="detail-section">
+                        <h4 class="section-title">المعلومات الأساسية</h4>
+                        <div class="info-row">
+                            <span class="info-label">الاسم:</span>
+                            <span class="info-value">${user.name || 'غير محدد'}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">نوع المستخدم:</span>
+                            <span class="info-value">${getRoleText(user.role)}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">الكود:</span>
+                            <span class="info-value"><code>${userId}</code></span>
+                        </div>
+                `;
+                
+                if (user.role === 'student') {
+                    detailsHTML += `
+                        <div class="info-row">
+                            <span class="info-label">الصف الدراسي:</span>
+                            <span class="info-value">${getGradeText(user.grade)}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">كود ولي الأمر:</span>
+                            <span class="info-value">${user.parentCode ? `<code>${user.parentCode}</code>` : 'غير مرتبط'}</span>
+                        </div>
+                    `;
+                } else if (user.role === 'parent') {
+                    detailsHTML += `
+                        <div class="info-row">
+                            <span class="info-label">كود الطالب المرتبط:</span>
+                            <span class="info-value">${user.studentId ? `<code>${user.studentId}</code>` : 'غير مرتبط'}</span>
+                        </div>
+                    `;
+                }
+                
+                detailsHTML += `
+                        <div class="info-row">
+                            <span class="info-label">الحالة:</span>
+                            <span class="info-value ${user.isActive ? 'status-active' : 'status-inactive'}">
+                                ${user.isActive ? 'نشط' : 'غير نشط'}
+                            </span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">تاريخ التسجيل:</span>
+                            <span class="info-value">${user.createdAt ? new Date(user.createdAt).toLocaleDateString('ar-EG') : 'غير محدد'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Load additional data for students
+                if (user.role === 'student') {
+                    // Load grades
+                    const dbRef = ref(database);
+                    const gradesSnapshot = await get(child(dbRef, `grades/${userId}`));
+                    
+                    if (gradesSnapshot.exists()) {
+                        const grades = gradesSnapshot.val();
+                        let gradesHTML = '<div style="max-height: 200px; overflow-y: auto;">';
+                        
+                        Object.values(grades).forEach(exam => {
+                            gradesHTML += `
+                                <div class="info-row">
+                                    <span class="info-label">${exam.examTitle}:</span>
+                                    <span class="info-value">${exam.percentage}% (${exam.score}/${exam.total})</span>
+                                </div>
+                            `;
+                        });
+                        
+                        gradesHTML += '</div>';
+                        detailsHTML += `
+                            <div class="detail-section">
+                                <h4 class="section-title">الدرجات</h4>
+                                ${gradesHTML}
+                            </div>
+                        `;
+                    }
+                    
+                    // Load video watching history
+                    const videosRef = ref(database, `videoWatching/${userId}`);
+                    const videosSnapshot = await get(videosRef);
+                    
+                    if (videosSnapshot.exists()) {
+                        const videos = videosSnapshot.val();
+                        let videosHTML = '<div style="max-height: 200px; overflow-y: auto;">';
+                        
+                        Object.entries(videos).forEach(([videoId, data]) => {
+                            const watchedAt = data.watchedAt ? new Date(data.watchedAt).toLocaleString('ar-EG') : 'غير محدد';
+                            const duration = data.duration ? `${Math.round(data.duration / 60)} دقيقة` : 'غير محدد';
+                            
+                            videosHTML += `
+                                <div class="info-row">
+                                    <span class="info-label">${data.videoTitle || 'فيديو'}:</span>
+                                    <span class="info-value">${watchedAt} (${duration})</span>
+                                </div>
+                            `;
+                        });
+                        
+                        videosHTML += '</div>';
+                        detailsHTML += `
+                            <div class="detail-section">
+                                <h4 class="section-title">الفيديوهات المشاهدة</h4>
+                                ${videosHTML}
+                            </div>
+                        `;
+                    }
+                    
+                    // Load attendance
+                    const attendanceRef = ref(database, `attendance/${userId}`);
+                    const attendanceSnapshot = await get(attendanceRef);
+                    
+                    if (attendanceSnapshot.exists()) {
+                        const attendance = attendanceSnapshot.val();
+                        let attendanceHTML = '<div style="max-height: 200px; overflow-y: auto;">';
+                        
+                        Object.entries(attendance).forEach(([date, data]) => {
+                            attendanceHTML += `
+                                <div class="info-row">
+                                    <span class="info-label">${date}:</span>
+                                    <span class="info-value ${data.status === 'حاضر' ? 'status-active' : 'status-inactive'}">
+                                        ${data.status || 'غائب'} - ${data.subject || 'غير محدد'}
+                                    </span>
+                                </div>
+                            `;
+                        });
+                        
+                        attendanceHTML += '</div>';
+                        detailsHTML += `
+                            <div class="detail-section">
+                                <h4 class="section-title">الحضور والغياب</h4>
+                                ${attendanceHTML}
+                            </div>
+                        `;
+                    }
+                }
+                
+                content.innerHTML = detailsHTML;
+                document.getElementById('studentDetailsModal').classList.add('active');
+                
+            } catch (error) {
+                console.error('Error loading user details:', error);
+                alert('حدث خطأ في تحميل تفاصيل المستخدم');
+            }
+        };
+
+        // Get role text
+        function getRoleText(role) {
+            const roles = {
+                'student': 'طالب',
+                'parent': 'ولي أمر',
+                'teacher': 'معلم',
+                'admin': 'مدير'
+            };
+            return roles[role] || role;
+        }
+
+        // Get grade text
+        function getGradeText(grade) {
+            const grades = {
+                'first_secondary': 'الصف الأول الثانوي',
+                'second_secondary': 'الصف الثاني الثانوي',
+                'third_secondary': 'الصف الثالث الثانوي'
+            };
+            return grades[grade] || grade;
+        }
+
+        // Menu navigation
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const section = item.getAttribute('data-section');
+                
+                // Update active menu item
+                menuItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show selected section
+                Object.values(contentSections).forEach(sec => {
+                    sec.style.display = 'none';
+                });
+                
+                if (contentSections[section]) {
+                    contentSections[section].style.display = 'block';
+                    
+                    // Load section data
+                    switch(section) {
+                        case 'users':
+                            loadUsersTable();
+                            break;
+                        case 'codes':
+                            loadCodesTabs();
+                            break;
+                        case 'studentParent':
+                            loadUnlinkedStudents();
+                            break;
+                        case 'generateCodes':
+                            setupGenerateCodes();
+                            break;
+                        case 'resetCodes':
+                            loadResetCodesList();
+                            break;
+                    }
+                }
+            });
+        });
+
+        // Load users table
+        async function loadUsersTable() {
+            try {
+                const dbRef = ref(database);
+                const usersSnapshot = await get(child(dbRef, 'users'));
+                
+                if (!usersSnapshot.exists()) {
+                    document.getElementById('usersTableBody').innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 40px; color: #9CA3AF;">
+                                لا يوجد مستخدمين مسجلين
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                allUsers = usersSnapshot.val();
+                const tbody = document.getElementById('usersTableBody');
+                tbody.innerHTML = '';
+                
+                Object.entries(allUsers).forEach(([userId, user]) => {
+                    if (user.role === 'admin') return; // Skip admins
+                    
+                    const row = document.createElement('tr');
+                    
+                    const roleBadge = getRoleBadge(user.role);
+                    const statusClass = user.isActive ? 'status-active' : 'status-inactive';
+                    const statusText = user.isActive ? 'نشط' : 'غير نشط';
+                    const createdAt = user.createdAt ? new Date(user.createdAt).toLocaleDateString('ar-EG') : 'غير محدد';
+                    const gradeText = user.grade ? getGradeText(user.grade) : 'غير محدد';
+                    
+                    row.innerHTML = `
+                        <td>${user.name || 'غير محدد'}</td>
+                        <td>${roleBadge}</td>
+                        <td><code>${userId}</code></td>
+                        <td>${user.parentCode ? `<code>${user.parentCode}</code>` : 'غير مرتبط'}</td>
+                        <td>${gradeText}</td>
+                        <td class="${statusClass}">${statusText}</td>
+                        <td>${createdAt}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-small btn-info" onclick="viewUserDetails('${userId}')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-small btn-warning" onclick="toggleUserStatus('${userId}')">
+                                    <i class="fas fa-power-off"></i>
+                                </button>
+                                <button class="btn btn-small btn-danger" onclick="deleteUser('${userId}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                });
+                
+            } catch (error) {
+                console.error('Error loading users table:', error);
+            }
+        }
+
+        // Toggle user status
+        window.toggleUserStatus = async function(userId) {
+            if (!confirm('هل أنت متأكد من تغيير حالة هذا المستخدم؟')) return;
+            
+            try {
+                const user = allUsers[userId];
+                const newStatus = !user.isActive;
+                
+                await update(ref(database, `users/${userId}`), {
+                    isActive: newStatus
+                });
+                
+                user.isActive = newStatus;
+                showMessage(document.getElementById('linkSuccess'), `تم ${newStatus ? 'تفعيل' : 'تعطيل'} المستخدم بنجاح`, 'success');
+                loadUsersTable();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error toggling user status:', error);
+                showMessage(document.getElementById('linkError'), 'حدث خطأ في تغيير حالة المستخدم', 'error');
+            }
+        };
+
+        // Delete user
+        window.deleteUser = async function(userId) {
+            if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟ هذه العملية لا يمكن التراجع عنها.')) return;
+            
+            try {
+                await remove(ref(database, `users/${userId}`));
+                
+                // Also reset the code if exists
+                const codeData = allCodes[userId];
+                if (codeData) {
+                    await update(ref(database, `codes/${userId}`), {
+                        used: false,
+                        userId: null,
+                        usedAt: null
+                    });
+                }
+                
+                delete allUsers[userId];
+                showMessage(document.getElementById('linkSuccess'), 'تم حذف المستخدم بنجاح', 'success');
+                loadUsersTable();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                showMessage(document.getElementById('linkError'), 'حدث خطأ في حذف المستخدم', 'error');
+            }
+        };
+
+        // Load codes tabs
+        function loadCodesTabs() {
+            // Setup tab switching
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    document.getElementById(`${tabId}Content`).classList.add('active');
+                    
+                    // Load data for the selected tab
+                    switch(tabId) {
+                        case 'allCodes':
+                            displayCodesGrid(allCodes, 'allCodesGrid');
+                            break;
+                        case 'usedCodes':
+                            const usedCodes = Object.fromEntries(
+                                Object.entries(allCodes).filter(([, code]) => code.used)
+                            );
+                            displayCodesGrid(usedCodes, 'usedCodesGrid');
+                            break;
+                        case 'unusedCodes':
+                            const unusedCodes = Object.fromEntries(
+                                Object.entries(allCodes).filter(([, code]) => !code.used)
+                            );
+                            displayCodesGrid(unusedCodes, 'unusedCodesGrid');
+                            break;
+                        case 'studentCodes':
+                            const studentCodes = Object.fromEntries(
+                                Object.entries(allCodes).filter(([, code]) => code.role === 'student')
+                            );
+                            displayCodesGrid(studentCodes, 'studentCodesGrid');
+                            break;
+                        case 'parentCodes':
+                            const parentCodes = Object.fromEntries(
+                                Object.entries(allCodes).filter(([, code]) => code.role === 'parent')
+                            );
+                            displayCodesGrid(parentCodes, 'parentCodesGrid');
+                            break;
+                    }
+                });
+            });
+            
+            // Load initial data
+            displayCodesGrid(allCodes, 'allCodesGrid');
+        }
+
+        // Display codes in grid
+        function displayCodesGrid(codes, containerId) {
+            const container = document.getElementById(containerId);
+            
+            if (!codes || Object.keys(codes).length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #9CA3AF;">
+                        <i class="fas fa-key" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <p>لا توجد أكواد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            Object.entries(codes).forEach(([code, data]) => {
+                const usedClass = data.used ? 'status-used' : 'status-unused';
+                const usedText = data.used ? 'مستخدم' : 'غير مستخدم';
+                const roleText = getRoleText(data.role);
+                const gradeText = data.grade ? getGradeText(data.grade) : 'غير محدد';
+                const createdAt = data.createdAt ? new Date(data.createdAt).toLocaleDateString('ar-EG') : 'غير محدد';
+                const usedAt = data.usedAt ? new Date(data.usedAt).toLocaleDateString('ar-EG') : 'غير مستخدم';
+                
+                let linkedInfo = '';
+                if (data.role === 'student' && data.parentCode) {
+                    linkedInfo = `<div class="info-row"><span class="info-label">كود ولي الأمر:</span><span class="info-value"><code>${data.parentCode}</code></span></div>`;
+                } else if (data.role === 'parent' && data.studentCode) {
+                    linkedInfo = `<div class="info-row"><span class="info-label">كود الطالب:</span><span class="info-value"><code>${data.studentCode}</code></span></div>`;
+                }
+                
+                html += `
+                    <div class="code-card">
+                        <div class="code-header">
+                            <div class="code-value">${code}</div>
+                            <span class="${usedClass}">${usedText}</span>
+                        </div>
+                        <div class="code-info">
+                            <div class="info-row">
+                                <span class="info-label">نوع المستخدم:</span>
+                                <span class="info-value">${roleText}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">الصف الدراسي:</span>
+                                <span class="info-value">${gradeText}</span>
+                            </div>
+                            ${linkedInfo}
+                            <div class="info-row">
+                                <span class="info-label">تاريخ الإنشاء:</span>
+                                <span class="info-value">${createdAt}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">تاريخ الاستخدام:</span>
+                                <span class="info-value">${usedAt}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">المستخدم:</span>
+                                <span class="info-value">${data.userId || data.studentName || 'غير مستخدم'}</span>
+                            </div>
+                        </div>
+                        <div class="action-buttons" style="margin-top: 15px;">
+                            ${data.used ? `
+                                <button class="btn btn-small btn-warning" onclick="resetSingleCode('${code}')">
+                                    <i class="fas fa-redo"></i> إعادة تعيين
+                                </button>
+                            ` : ''}
+                            <button class="btn btn-small btn-danger" onclick="deleteCode('${code}')">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Setup generate codes form
+        function setupGenerateCodes() {
+            const codeTypeSelect = document.getElementById('codeType');
+            const gradeGroup = document.getElementById('gradeGroup');
+            const autoParentGroup = document.getElementById('autoParentGroup');
+            
+            codeTypeSelect.addEventListener('change', () => {
+                const type = codeTypeSelect.value;
+                
+                // Show grade only for students
+                gradeGroup.style.display = type === 'student' ? 'block' : 'none';
+                
+                // Show auto parent only for students
+                autoParentGroup.style.display = type === 'student' ? 'block' : 'none';
+            });
+            
+            // Initialize
+            gradeGroup.style.display = 'block';
+            autoParentGroup.style.display = 'block';
+        }
+
+        // Generate codes
+        document.getElementById('generateCodesBtn').addEventListener('click', async () => {
+            const type = document.getElementById('codeType').value;
+            const grade = document.getElementById('codeGrade').value;
+            const count = parseInt(document.getElementById('codeCount').value);
+            const autoParent = document.getElementById('autoGenerateParent').checked;
+            
+            if (count < 1 || count > 100) {
+                showMessage(document.getElementById('generateError'), 'عدد الأكواد يجب أن يكون بين 1 و 100', 'error');
+                return;
+            }
+            
+            if (type === 'student' && !grade) {
+                showMessage(document.getElementById('generateError'), 'يرجى اختيار الصف الدراسي للطلاب', 'error');
+                return;
+            }
+            
+            try {
+                const generated = [];
+                
+                for (let i = 0; i < count; i++) {
+                    const studentCode = generateUniqueCode();
+                    const studentCodeData = {
+                        code: studentCode,
+                        role: type,
+                        grade: grade,
+                        used: false,
+                        createdAt: Date.now()
+                    };
+                    
+                    // Save student code
+                    await set(ref(database, `codes/${studentCode}`), studentCodeData);
+                    
+                    const codeInfo = {
+                        code: studentCode,
+                        role: type,
+                        grade: grade
+                    };
+                    
+                    // If auto-generate parent codes for students
+                    if (type === 'student' && autoParent) {
+                        const parentCode = generateUniqueCode();
+                        const parentCodeData = {
+                            code: parentCode,
+                            role: 'parent',
+                            studentCode: studentCode, // Link to student code
+                            used: false,
+                            createdAt: Date.now()
+                        };
+                        
+                        // Save parent code
+                        await set(ref(database, `codes/${parentCode}`), parentCodeData);
+                        
+                        // Update student code with parent link
+                        await update(ref(database, `codes/${studentCode}`), {
+                            parentCode: parentCode
+                        });
+                        
+                        codeInfo.parentCode = parentCode;
+                    }
+                    
+                    generated.push(codeInfo);
+                }
+                
+                // Cache generated codes for display
+                generatedCodesCache = generated;
+                
+                // Display generated codes
+                displayGeneratedCodes(generated);
+                
+                showMessage(document.getElementById('generateSuccess'), `تم إنشاء ${count} كود بنجاح`, 'success');
+                
+                // Reload codes data
+                const dbRef = ref(database);
+                const codesSnapshot = await get(child(dbRef, 'codes'));
+                if (codesSnapshot.exists()) {
+                    allCodes = codesSnapshot.val();
+                    updateCodesCount();
+                }
+                
+            } catch (error) {
+                console.error('Error generating codes:', error);
+                showMessage(document.getElementById('generateError'), 'حدث خطأ في إنشاء الأكواد', 'error');
+            }
+        });
+
+        // Display generated codes
+        function displayGeneratedCodes(codes) {
+            const container = document.getElementById('generatedCodesContainer');
+            const list = document.getElementById('generatedCodesList');
+            
+            let html = '';
+            codes.forEach((codeInfo, index) => {
+                html += `
+                    <div class="code-card" style="margin-bottom: 15px;">
+                        <div class="code-header">
+                            <div class="code-value">${codeInfo.code}</div>
+                            <span class="badge ${codeInfo.role === 'student' ? 'badge-student' : codeInfo.role === 'parent' ? 'badge-parent' : 'badge-teacher'}">
+                                ${getRoleText(codeInfo.role)}
+                            </span>
+                        </div>
+                        <div class="code-info">
+                            <div class="info-row">
+                                <span class="info-label">الصف الدراسي:</span>
+                                <span class="info-value">${getGradeText(codeInfo.grade)}</span>
+                            </div>
+                            ${codeInfo.parentCode ? `
+                                <div class="info-row">
+                                    <span class="info-label">كود ولي الأمر المرتبط:</span>
+                                    <span class="info-value"><code>${codeInfo.parentCode}</code></span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            list.innerHTML = html;
+            container.style.display = 'block';
+        }
+
+        // Generate unique code
+        function generateUniqueCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            
+            // Generate 8-character code
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            // Check if code already exists
+            if (allCodes[code]) {
+                return generateUniqueCode(); // Recursively generate new code
+            }
+            
+            return code;
+        }
+
+        // Print codes
+        document.getElementById('printCodesBtn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Copy codes to clipboard
+        document.getElementById('copyCodesBtn').addEventListener('click', () => {
+            let textToCopy = 'الأكواد المولدة:\n\n';
+            
+            generatedCodesCache.forEach((codeInfo, index) => {
+                textToCopy += `${index + 1}. ${codeInfo.code} (${getRoleText(codeInfo.role)})`;
+                if (codeInfo.parentCode) {
+                    textToCopy += ` - ولي الأمر: ${codeInfo.parentCode}`;
+                }
+                textToCopy += '\n';
+            });
+            
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    alert('تم نسخ الأكواد إلى الحافظة');
+                })
+                .catch(err => {
+                    console.error('Error copying to clipboard:', err);
+                    alert('حدث خطأ في نسخ الأكواد');
+                });
+        });
+
+        // Load unlinked students
+        async function loadUnlinkedStudents() {
+            try {
+                const unlinkedStudents = Object.entries(allUsers)
+                    .filter(([, user]) => user.role === 'student' && !user.parentCode)
+                    .map(([id, user]) => ({ id, ...user }));
+                
+                const tbody = document.getElementById('unlinkedStudentsBody');
+                tbody.innerHTML = '';
+                
+                if (unlinkedStudents.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #9CA3AF;">
+                                جميع الطلاب مرتبطين بأولياء أمور
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                unlinkedStudents.forEach(student => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${student.name || 'غير محدد'}</td>
+                        <td><code>${student.id}</code></td>
+                        <td>${getGradeText(student.grade)}</td>
+                        <td>${student.createdAt ? new Date(student.createdAt).toLocaleDateString('ar-EG') : 'غير محدد'}</td>
+                        <td>
+                            <button class="btn btn-small btn-info" onclick="generateParentForStudent('${student.id}')">
+                                <i class="fas fa-user-plus"></i> إنشاء ولي أمر
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+            } catch (error) {
+                console.error('Error loading unlinked students:', error);
+            }
+        }
+
+        // Generate parent code for student
+        window.generateParentForStudent = async function(studentId) {
+            try {
+                const student = allUsers[studentId];
+                if (!student) {
+                    alert('الطالب غير موجود');
+                    return;
+                }
+                
+                // Generate parent code
+                const parentCode = generateUniqueCode();
+                
+                // Create parent code data
+                const parentCodeData = {
+                    code: parentCode,
+                    role: 'parent',
+                    studentCode: studentId,
+                    grade: student.grade,
+                    used: false,
+                    createdAt: Date.now()
+                };
+                
+                // Save parent code
+                await set(ref(database, `codes/${parentCode}`), parentCodeData);
+                
+                // Update student with parent code
+                await update(ref(database, `users/${studentId}`), {
+                    parentCode: parentCode
+                });
+                
+                // Update student code with parent link
+                await update(ref(database, `codes/${studentId}`), {
+                    parentCode: parentCode
+                });
+                
+                // Update local data
+                allUsers[studentId].parentCode = parentCode;
+                allCodes[parentCode] = parentCodeData;
+                
+                showMessage(document.getElementById('linkSuccess'), `تم إنشاء كود ولي أمر: ${parentCode}`, 'success');
+                loadUnlinkedStudents();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error generating parent code:', error);
+                showMessage(document.getElementById('linkError'), 'حدث خطأ في إنشاء كود ولي الأمر', 'error');
+            }
+        };
+
+        // Link student and parent codes
+        document.getElementById('linkCodesBtn').addEventListener('click', async () => {
+            const studentCode = document.getElementById('linkStudentCode').value.trim();
+            const parentCode = document.getElementById('linkParentCode').value.trim();
+            
+            if (!studentCode || !parentCode) {
+                showMessage(document.getElementById('linkError'), 'يرجى إدخال كودي الطالب وولي الأمر', 'error');
+                return;
+            }
+            
+            try {
+                // Check if codes exist
+                const studentCodeData = allCodes[studentCode];
+                const parentCodeData = allCodes[parentCode];
+                
+                if (!studentCodeData || studentCodeData.role !== 'student') {
+                    showMessage(document.getElementById('linkError'), 'كود الطالب غير صحيح', 'error');
+                    return;
+                }
+                
+                if (!parentCodeData || parentCodeData.role !== 'parent') {
+                    showMessage(document.getElementById('linkError'), 'كود ولي الأمر غير صحيح', 'error');
+                    return;
+                }
+                
+                if (studentCodeData.parentCode) {
+                    showMessage(document.getElementById('linkError'), 'كود الطالب مرتبط مسبقاً بولي أمر', 'error');
+                    return;
+                }
+                
+                if (parentCodeData.studentCode) {
+                    showMessage(document.getElementById('linkError'), 'كود ولي الأمر مرتبط مسبقاً بطالب', 'error');
+                    return;
+                }
+                
+                // Link codes in database
+                await update(ref(database, `codes/${studentCode}`), {
+                    parentCode: parentCode
+                });
+                
+                await update(ref(database, `codes/${parentCode}`), {
+                    studentCode: studentCode
+                });
+                
+                // Link users if they exist
+                const studentUser = allUsers[studentCode];
+                if (studentUser) {
+                    await update(ref(database, `users/${studentCode}`), {
+                        parentCode: parentCode
+                    });
+                    studentUser.parentCode = parentCode;
+                }
+                
+                const parentUser = allUsers[parentCode];
+                if (parentUser) {
+                    await update(ref(database, `users/${parentCode}`), {
+                        studentId: studentCode
+                    });
+                    parentUser.studentId = studentCode;
+                }
+                
+                showMessage(document.getElementById('linkSuccess'), 'تم ربط الكودين بنجاح', 'success');
+                
+                // Clear inputs
+                document.getElementById('linkStudentCode').value = '';
+                document.getElementById('linkParentCode').value = '';
+                
+                // Reload data
+                loadUnlinkedStudents();
+                
+            } catch (error) {
+                console.error('Error linking codes:', error);
+                showMessage(document.getElementById('linkError'), 'حدث خطأ في ربط الكودين', 'error');
+            }
+        });
+
+        // Auto link all unlinked students
+        document.getElementById('autoLinkBtn').addEventListener('click', async () => {
+            if (!confirm('سيتم إنشاء أكواد أولياء أمور لجميع الطلاب غير المرتبطين. هل تريد المتابعة؟')) return;
+            
+            try {
+                const unlinkedStudents = Object.entries(allUsers)
+                    .filter(([, user]) => user.role === 'student' && !user.parentCode)
+                    .map(([id]) => id);
+                
+                let linkedCount = 0;
+                
+                for (const studentId of unlinkedStudents) {
+                    const parentCode = generateUniqueCode();
+                    
+                    // Create parent code
+                    const parentCodeData = {
+                        code: parentCode,
+                        role: 'parent',
+                        studentCode: studentId,
+                        grade: allUsers[studentId].grade,
+                        used: false,
+                        createdAt: Date.now()
+                    };
+                    
+                    await set(ref(database, `codes/${parentCode}`), parentCodeData);
+                    
+                    // Update student code
+                    await update(ref(database, `codes/${studentId}`), {
+                        parentCode: parentCode
+                    });
+                    
+                    // Update student user
+                    await update(ref(database, `users/${studentId}`), {
+                        parentCode: parentCode
+                    });
+                    
+                    linkedCount++;
+                }
+                
+                showMessage(document.getElementById('linkSuccess'), `تم ربط ${linkedCount} طالب بأولياء أمور`, 'success');
+                loadUnlinkedStudents();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error auto-linking:', error);
+                showMessage(document.getElementById('linkError'), 'حدث خطأ في الربط التلقائي', 'error');
+            }
+        });
+
+        // Load reset codes list
+        async function loadResetCodesList() {
+            try {
+                const select = document.getElementById('resetCodeSelect');
+                select.innerHTML = '<option value="">اختر كوداً من القائمة</option>';
+                
+                Object.entries(allCodes).forEach(([code, data]) => {
+                    if (data.used) {
+                        const option = document.createElement('option');
+                        option.value = code;
+                        option.textContent = `${code} (${getRoleText(data.role)} - ${data.userId || 'غير محدد'})`;
+                        select.appendChild(option);
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error loading reset codes list:', error);
+            }
+        }
+
+        // Reset single code
+        window.resetSingleCode = async function(code) {
+            if (!confirm('إعادة تعيين الكود ستؤدي إلى فصل المستخدم عن حسابه. هل تريد المتابعة؟')) return;
+            
+            try {
+                const codeData = allCodes[code];
+                
+                // Reset code in database
+                await update(ref(database, `codes/${code}`), {
+                    used: false,
+                    userId: null,
+                    studentId: null,
+                    parentCode: null,
+                    studentCode: null,
+                    usedAt: null
+                });
+                
+                // If there's a linked user, update it
+                if (codeData.userId && allUsers[codeData.userId]) {
+                    const user = allUsers[codeData.userId];
+                    
+                    if (user.role === 'student') {
+                        await update(ref(database, `users/${codeData.userId}`), {
+                            parentCode: null,
+                            isActive: false
+                        });
+                    } else if (user.role === 'parent') {
+                        await update(ref(database, `users/${codeData.userId}`), {
+                            studentId: null,
+                            isActive: false
+                        });
+                    }
+                }
+                
+                // Update linked codes if any
+                if (codeData.role === 'student' && codeData.parentCode) {
+                    await update(ref(database, `codes/${codeData.parentCode}`), {
+                        studentCode: null
+                    });
+                } else if (codeData.role === 'parent' && codeData.studentCode) {
+                    await update(ref(database, `codes/${codeData.studentCode}`), {
+                        parentCode: null
+                    });
+                }
+                
+                showMessage(document.getElementById('resetSuccess'), `تم إعادة تعيين الكود ${code} بنجاح`, 'success');
+                
+                // Reload data
+                const dbRef = ref(database);
+                const codesSnapshot = await get(child(dbRef, 'codes'));
+                if (codesSnapshot.exists()) {
+                    allCodes = codesSnapshot.val();
+                }
+                
+                loadResetCodesList();
+                loadCodesTabs();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error resetting code:', error);
+                showMessage(document.getElementById('resetError'), 'حدث خطأ في إعادة تعيين الكود', 'error');
+            }
+        };
+
+        // Delete code
+        window.deleteCode = async function(code) {
+            if (!confirm('هل أنت متأكد من حذف هذا الكود؟ هذه العملية لا يمكن التراجع عنها.')) return;
+            
+            try {
+                await remove(ref(database, `codes/${code}`));
+                
+                delete allCodes[code];
+                showMessage(document.getElementById('resetSuccess'), 'تم حذف الكود بنجاح', 'success');
+                
+                loadResetCodesList();
+                loadCodesTabs();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error deleting code:', error);
+                showMessage(document.getElementById('resetError'), 'حدث خطأ في حذف الكود', 'error');
+            }
+        };
+
+        // Reset single code from form
+        document.getElementById('resetSingleCodeBtn').addEventListener('click', () => {
+            const codeInput = document.getElementById('resetCodeInput').value.trim();
+            const codeSelect = document.getElementById('resetCodeSelect').value;
+            
+            const code = codeInput || codeSelect;
+            
+            if (!code) {
+                showMessage(document.getElementById('resetError'), 'يرجى إدخال أو اختيار كود', 'error');
+                return;
+            }
+            
+            resetSingleCode(code);
+        });
+
+        // Reset all unused codes
+        document.getElementById('resetAllUnusedBtn').addEventListener('click', async () => {
+            if (!confirm('سيتم إعادة تعيين جميع الأكواد غير المستخدمة. هل تريد المتابعة؟')) return;
+            
+            try {
+                const unusedCodes = Object.entries(allCodes)
+                    .filter(([, code]) => !code.used)
+                    .map(([code]) => code);
+                
+                let resetCount = 0;
+                
+                for (const code of unusedCodes) {
+                    // For unused codes, we just need to clear any existing links
+                    await update(ref(database, `codes/${code}`), {
+                        userId: null,
+                        studentId: null,
+                        parentCode: null,
+                        studentCode: null,
+                        usedAt: null
+                    });
+                    
+                    resetCount++;
+                }
+                
+                showMessage(document.getElementById('resetSuccess'), `تم إعادة تعيين ${resetCount} كود غير مستخدم`, 'success');
+                
+                // Reload data
+                const dbRef = ref(database);
+                const codesSnapshot = await get(child(dbRef, 'codes'));
+                if (codesSnapshot.exists()) {
+                    allCodes = codesSnapshot.val();
+                }
+                
+                loadResetCodesList();
+                loadCodesTabs();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error resetting all unused codes:', error);
+                showMessage(document.getElementById('resetError'), 'حدث خطأ في إعادة تعيين الأكواد', 'error');
+            }
+        });
+
+        // Delete inactive users
+        document.getElementById('deleteInactiveBtn').addEventListener('click', async () => {
+            if (!confirm('سيتم حذف جميع المستخدمين غير النشطين. هل تريد المتابعة؟')) return;
+            
+            try {
+                const inactiveUsers = Object.entries(allUsers)
+                    .filter(([, user]) => !user.isActive && user.role !== 'admin')
+                    .map(([id]) => id);
+                
+                let deletedCount = 0;
+                
+                for (const userId of inactiveUsers) {
+                    await remove(ref(database, `users/${userId}`));
+                    delete allUsers[userId];
+                    deletedCount++;
+                }
+                
+                showMessage(document.getElementById('linkSuccess'), `تم حذف ${deletedCount} مستخدم غير نشط`, 'success');
+                loadUsersTable();
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error deleting inactive users:', error);
+                showMessage(document.getElementById('linkError'), 'حدث خطأ في حذف المستخدمين', 'error');
+            }
+        });
+
+        // Refresh users
+        document.getElementById('refreshUsersBtn').addEventListener('click', () => {
+            loadUsersTable();
+            showMessage(document.getElementById('linkSuccess'), 'تم تحديث القائمة', 'success');
+        });
+
+        // Track user activities
+        document.getElementById('trackUserBtn').addEventListener('click', async () => {
+            const userCode = document.getElementById('trackUserCode').value.trim();
+            const activityType = document.getElementById('trackActivityType').value;
+            
+            if (!userCode) {
+                alert('يرجى إدخال كود المستخدم');
+                return;
+            }
+            
+            await viewUserDetails(userCode);
+        });
+
+        // Generate report
+        document.getElementById('generateReportBtn').addEventListener('click', async () => {
+            const fromDate = document.getElementById('reportFromDate').value;
+            const toDate = document.getElementById('reportToDate').value;
+            const reportType = document.getElementById('reportType').value;
+            
+            if (!fromDate || !toDate) {
+                alert('يرجى تحديد الفترة الزمنية');
+                return;
+            }
+            
+            // This is a basic implementation
+            // In a real app, you would generate detailed reports
+            
+            let reportHTML = `
+                <div class="detail-section">
+                    <h4 class="section-title">تقرير ${getReportTypeText(reportType)}</h4>
+                    <div class="info-row">
+                        <span class="info-label">الفترة:</span>
+                        <span class="info-value">${fromDate} إلى ${toDate}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">تاريخ الإنشاء:</span>
+                        <span class="info-value">${new Date().toLocaleString('ar-EG')}</span>
+                    </div>
+                </div>
+            `;
+            
+            switch(reportType) {
+                case 'usage':
+                    reportHTML += await generateUsageReport(fromDate, toDate);
+                    break;
+                case 'grades':
+                    reportHTML += await generateGradesReport(fromDate, toDate);
+                    break;
+                case 'attendance':
+                    reportHTML += await generateAttendanceReport(fromDate, toDate);
+                    break;
+                case 'activity':
+                    reportHTML += await generateActivityReport(fromDate, toDate);
+                    break;
+            }
+            
+            document.getElementById('reportResults').innerHTML = reportHTML;
+        });
+
+        // Get report type text
+        function getReportTypeText(type) {
+            const types = {
+                'usage': 'استخدام النظام',
+                'grades': 'الدرجات',
+                'attendance': 'الحضور والغياب',
+                'activity': 'الأنشطة'
+            };
+            return types[type] || type;
+        }
+
+        // Generate usage report (simplified)
+        async function generateUsageReport(fromDate, toDate) {
+            const from = new Date(fromDate).getTime();
+            const to = new Date(toDate).getTime() + 86400000; // Add one day
+            
+            let html = `
+                <div class="detail-section">
+                    <h4 class="section-title">إحصائيات الاستخدام</h4>
+                    <div class="info-row">
+                        <span class="info-label">إجمالي المستخدمين النشطين:</span>
+                        <span class="info-value">${Object.values(allUsers).filter(u => u.isActive).length}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">الطلاب النشطين:</span>
+                        <span class="info-value">${Object.values(allUsers).filter(u => u.role === 'student' && u.isActive).length}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">أولياء الأمور النشطين:</span>
+                        <span class="info-value">${Object.values(allUsers).filter(u => u.role === 'parent' && u.isActive).length}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">المعلمين النشطين:</span>
+                        <span class="info-value">${Object.values(allUsers).filter(u => u.role === 'teacher' && u.isActive).length}</span>
+                    </div>
+                </div>
+            `;
+            
+            return html;
+        }
+
+        // Generate grades report (simplified)
+        async function generateGradesReport(fromDate, toDate) {
+            // This would normally query the database for grades in the date range
+            let html = `
+                <div class="detail-section">
+                    <h4 class="section-title">إحصائيات الدرجات</h4>
+                    <p style="color: #9CA3AF; text-align: center; padding: 20px;">
+                        سيتم تفعيل تقارير الدرجات التفصيلية في التحديثات القادمة
+                    </p>
+                </div>
+            `;
+            
+            return html;
+        }
+
+        // Generate attendance report
+        async function generateAttendanceReport(fromDate, toDate) {
+            let html = `
+                <div class="detail-section">
+                    <h4 class="section-title">إحصائيات الحضور والغياب</h4>
+                    <p style="color: #9CA3AF; text-align: center; padding: 20px;">
+                        سيتم تفعيل تقارير الحضور والغياب التفصيلية في التحديثات القادمة
+                    </p>
+                </div>
+            `;
+            return html;
+        }
+
+        // Generate activity report
+        async function generateActivityReport(fromDate, toDate) {
+            let html = `
+                <div class="detail-section">
+                    <h4 class="section-title">إحصائيات الأنشطة</h4>
+                    <p style="color: #9CA3AF; text-align: center; padding: 20px;">
+                        سيتم تفعيل تقارير الأنشطة التفصيلية في التحديثات القادمة
+                    </p>
+                </div>
+            `;
+            return html;
+        }
+
+        // Close student modal
+        document.getElementById('closeStudentModal').addEventListener('click', () => {
+            document.getElementById('studentDetailsModal').classList.remove('active');
+        });
+
+        // Logout
+        adminLogoutBtn.addEventListener('click', () => {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('el_mohandsa_admin');
+                adminDashboard.style.display = 'none';
+                loginScreen.style.display = 'block';
+                currentAdmin = null;
+                
+                // Clear login form
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminCode').value = '';
+            }
+        });
+
+        // Helper function to show messages
+        function showMessage(element, message, type) {
+            element.textContent = message;
+            element.className = `message message-${type}`;
+            element.classList.add('show');
+            
+            setTimeout(() => {
+                element.classList.remove('show');
+            }, 5000);
+        }
+
+        // Initialize app
+        checkAdminAuth();
+    </script>
+</body>
+</html>
